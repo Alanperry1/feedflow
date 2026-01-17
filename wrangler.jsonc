@@ -6,21 +6,38 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "feedflow",
 	"main": "src/index.ts",
-	"compatibility_date": "2025-09-27",
+	"compatibility_date": "2025-01-16",
 	"observability": {
 		"enabled": true
+	},
+	
+	/**
+	 * D1 Database Binding
+	 * IMPORTANT: Replace "YOUR_DATABASE_ID_HERE" with your actual database_id
+	 * Get it by running: wrangler d1 list
+	 */
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "feedflow-db",
+			"database_id": "a95352eb-6c79-449f-90d6-ac4132d2c9de"
+		}
+	],
+	
+	/**
+	 * Workers AI Binding
+	 * This enables AI inference at the edge
+	 */
+	"ai": {
+		"binding": "AI"
 	}
+	
 	/**
 	 * Smart Placement
 	 * https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
 	 */
 	// "placement": {  "mode": "smart" }
-	/**
-	 * Bindings
-	 * Bindings allow your Worker to interact with resources on the Cloudflare Developer Platform, including
-	 * databases, object storage, AI inference, real-time communication and more.
-	 * https://developers.cloudflare.com/workers/runtime-apis/bindings/
-	 */
+	
 	/**
 	 * Environment Variables
 	 * https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables
@@ -28,11 +45,13 @@
 	 * https://developers.cloudflare.com/workers/configuration/secrets/
 	 */
 	// "vars": {  "MY_VARIABLE": "production_value" }
+	
 	/**
 	 * Static Assets
 	 * https://developers.cloudflare.com/workers/static-assets/binding/
 	 */
 	// "assets": {  "directory": "./public/",  "binding": "ASSETS" }
+	
 	/**
 	 * Service Bindings (communicate between multiple Workers)
 	 * https://developers.cloudflare.com/workers/wrangler/configuration/#service-bindings
